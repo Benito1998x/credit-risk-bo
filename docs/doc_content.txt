@@ -1,0 +1,577 @@
+NEXTSTAT
+Data Science & AI Consultancy
+PLAN DE PROYECTO
+Sistema de Scoring Crediticio
+para Microfinanzas Bolivianas
+Ricardo — Fundador & General Director
+Versión 1.0  |  Marzo 2026
+12 Semanas
+5 Datasets
+8 Sprints
+0  FICHA DEL PROYECTO
+Nombre del Proyecto
+Sistema de Scoring Crediticio para Microfinanzas Bolivianas
+Repositorio Git
+nextstat-credit-scoring-bolivia
+Responsable
+Ricardo — Fundador & General Director, Nextstat
+Metodología
+DS-Scrum v1 (CRISP-DM Ágil + Scrum adaptado para Data Science)
+Desarrollo Asistido
+Antigravity IDE + Skills personalizados + DeepSeek V3
+Duración Total
+12 semanas | 8 Sprints | 3 Épicas
+Dataset Principal
+Home Credit Default Risk 2018 — Kaggle (307,511 registros)
+Dataset Estabilidad
+Home Credit Credit Risk Model Stability 2024 — Kaggle
+Datos Contextuales
+MIX Market (World Bank), ASFI Bolivia, BCB Bolivia, Global Findex
+Stack Principal
+Python | FastAPI | MLflow | DVC | Docker | XGBoost | SHAP
+Estado
+Planificación — Marzo 2026
+1  METODOLOGÍA: DS-SCRUM v1
+CRISP-DM Ágil adaptado para proyectos de Machine Learning con IA asistida
+1.1  Fundamentos de la Metodología
+DS-Scrum v1 combina tres frameworks reconocidos en la industria, adaptados a la realidad de un proyecto de ciencia de datos con asistencia de IA:
+Framework
+Aporte al Proyecto
+Componente Específico
+CRISP-DM
+Estructura iterativa de 6 fases para proyectos de datos
+Business Understanding → Data Understanding → Preparation → Modeling → Evaluation → Deployment
+Scrum
+Entregas incrementales, revisión continua, adaptación ágil
+Sprints de 1-2 semanas, Sprint Review, Definition of Done, Backlog priorizado
+MLOps
+Reproducibilidad, versionado y monitoreo del modelo en producción
+DVC (datos), MLflow (experimentos), FastAPI (servicio), Docker (contenedor)
+AI-Assisted Dev
+Aceleración del desarrollo mediante agente de IA (Antigravity)
+Skills personalizados, prompts estructurados, trazabilidad de decisiones IA
+1.2  Épicas del Proyecto
+El proyecto se organiza en 3 Épicas principales que agrupan los 8 Sprints:
+Épica
+Nombre
+Descripción
+Sprints
+E-1
+Fundamentos de Datos y Modelo Base
+Ingesta, EDA, feature engineering, modelo logístico baseline con pipeline Basel III
+S1 → S4
+E-2
+Modelo Avanzado y Explicabilidad
+XGBoost challenger, SHAP, LGD/EAD, scorecard calibrada, validación regulatoria
+S5 → S6
+E-3
+MLOps, Despliegue y Documentación
+API FastAPI, Docker, MLflow tracking, monitoreo PSI, dashboard Power BI, portafolio
+S7 → S8
+1.3  Definition of Done (DoD) — Criterios Globales
+Una historia de usuario o tarea se considera DONE cuando cumple TODOS los siguientes criterios:
+Código versionado en Git con mensaje de commit descriptivo (formato Conventional Commits)
+Tests unitarios escritos y pasando con cobertura mínima del 70%
+Experimento registrado en MLflow con parámetros, métricas y artefactos
+Datos versionados con DVC y archivo .dvc actualizado en el repositorio
+Revisión de código completada (auto-revisión con checklist documentada)
+Documentación inline actualizada (docstrings en formato NumPy)
+Skill de Antigravity creado o actualizado si la tarea implica un patrón repetible
+Sprint Review completado con resultados documentados en el archivo CHANGELOG.md
+2  PLAN DE SPRINTS DETALLADO
+8 Sprints | 12 Semanas | Épicas E-1, E-2, E-3
+SPRINT 1 — Infraestructura y Configuración del Entorno
+Sprint
+Semanas
+Objetivo
+Datos
+Herramientas
+S-1
+Semana 1
+Entorno reproducible, repositorio estructurado, datasets descargados y versionados con DVC
+Tareas del Sprint 1
+Crear repositorio Git: nextstat-credit-scoring-bolivia con estructura de directorios estándar de ML
+Crear entorno virtual Python con requirements.txt versionado
+Instalar y configurar Kaggle API — descargar Home Credit 2018 y 2024
+Inicializar DVC: dvc init — configurar remote storage (local o S3)
+Ejecutar dvc add sobre todos los archivos .csv del dataset
+Descargar y agregar al proyecto: MIX Market (World Bank), ASFI boletines, BCB series Excel
+Inicializar MLflow: configurar tracking URI y directorio de experimentos
+Crear archivo de configuración: config/project_config.yaml con rutas y parámetros globales
+Configurar pre-commit hooks: black, flake8, isort
+Crear Skill de Antigravity: setup_ml_project.skill — procedimiento de inicialización
+Definition of Done Sprint 1
+dvc status retorna 'Data and pipelines are up to date'
+mlflow ui levanta sin errores y muestra experimento vacío
+Todos los datasets accesibles desde el código mediante rutas relativas
+README.md con instrucciones de reproducción completas
+SPRINT 2 — Análisis Exploratorio de Datos (EDA)
+Sprint
+Semanas
+Objetivo
+Datos
+Herramientas
+S-2
+Semana 2
+Comprensión profunda de la distribución, calidad y relaciones en los 8 archivos del dataset
+Tareas del Sprint 2
+EDA Tabla Principal: application_train.csv — distribución de TARGET, análisis de variables demográficas
+Análisis de valores faltantes en todas las tablas — heatmap de missingness
+Análisis de distribuciones: variables numéricas (histogramas, boxplots) y categóricas (barras)
+Análisis de correlaciones: matriz de correlación, identificación de multicolinealidad
+EDA Tablas Auxiliares: bureau, previous_application, installments — análisis de relaciones con TARGET
+Análisis de outliers: método IQR y Z-score en variables clave (AMT_INCOME_TOTAL, AMT_CREDIT)
+Análisis de clases: tasa de default 8.07% — estrategia para imbalance (SMOTE vs. class_weight)
+Notebook EDA: notebooks/01_eda.ipynb — narrativa completa con interpretación de negocio
+Crear Skill Antigravity: eda_financial_data.skill — plantilla de EDA para datos crediticios
+Documentar hallazgos clave en docs/eda_findings.md
+Definition of Done Sprint 2
+Notebook EDA ejecutable end-to-end sin errores
+Mínimo 20 visualizaciones documentadas con interpretación de negocio
+Lista de variables problemáticas documentadas (alta missingness, outliers extremos)
+Hipótesis iniciales del modelo documentadas en docs/hypotheses.md
+SPRINT 3 — Feature Engineering (Pipeline WoE / Fine & Coarse Classing)
+Sprint
+Semanas
+Objetivo
+Datos
+Herramientas
+S-3
+Semanas 3-4
+Pipeline de transformación de variables siguiendo metodología Basel III: WoE encoding, binning óptimo, IV scoring
+Tareas del Sprint 3
+Implementar pipeline de limpieza: imputación, corrección de tipos, eliminación de duplicados
+Fine Classing: discretización de variables numéricas en 20+ bins usando Optbinning
+Coarse Classing: fusión de bins con tendencias similares de default rate
+Cálculo de WoE (Weight of Evidence) y IV (Information Value) para cada variable
+Selección de variables: descartar variables con IV < 0.02 (sin poder predictivo)
+Agregar features desde tablas auxiliares: estadísticas por SK_ID_CURR (mean, max, min, std)
+Construir features macroeconómicos: unir series BCB (inflación, tipo de cambio) por fecha de solicitud
+Implementar clase FeaturePipeline heredando de sklearn.BaseEstimator
+Serializar pipeline entrenado con joblib — versionar artefacto en DVC
+Crear Skill Antigravity: woe_feature_engineering.skill
+Registrar experimento en MLflow: feature_engineering_v1 con IV report completo
+Definition of Done Sprint 3
+Pipeline ejecutable como script Python: python src/features/build_features.py
+IV Report generado automáticamente en reports/iv_report.csv
+Mínimo 30 features con IV > 0.02 identificadas y documentadas
+Pipeline versionado en DVC y registrado en MLflow
+SPRINT 4 — Modelo PD Baseline (Regresión Logística + Scorecard Basel III)
+Sprint
+Semanas
+Objetivo
+Datos
+Herramientas
+S-4
+Semana 5
+Modelo de Probabilidad de Default (PD) baseline con Regresión Logística calibrada. Scorecard en escala 300-850.
+Tareas del Sprint 4
+Dividir datos: train/validation/test (60/20/20) con estratificación por TARGET
+Entrenar Regresión Logística con features WoE-encoded y class_weight='balanced'
+Calibración del modelo: isotonic regression / Platt scaling para probabilidades bien calibradas
+Construir scorecard: transformación log-odds a escala numérica 300-850
+Score = 660 + 50/ln(2) * ln(odds)
+Definir PDO (Points to Double Odds) = 50 puntos
+Evaluar métricas regulatorias: AUC-ROC, Gini, KS statistic, Brier Score
+Calcular curva de CAP (Cumulative Accuracy Profile)
+Validar umbrales de scorecard: 300-499 / 500-579 / 580-679 / 680-749 / 750-850
+Registrar en MLflow: modelo, parámetros, todas las métricas, scorecard como artefacto
+Crear Skill Antigravity: logistic_scorecard_builder.skill
+Definition of Done Sprint 4
+AUC-ROC >= 0.70 en conjunto de validación
+Gini >= 0.40 | KS >= 0.30 | Brier Score < 0.10
+Scorecard exportada como CSV con puntos por bin de cada variable
+Modelo registrado en MLflow Model Registry como 'PD_Logistic_v1'
+SPRINT 5 — Modelo XGBoost Challenger + Interpretabilidad SHAP
+Sprint
+Semanas
+Objetivo
+Datos
+Herramientas
+S-5
+Semana 6
+Modelo challenger XGBoost con tuning bayesiano. Explicabilidad global y local con SHAP values.
+Tareas del Sprint 5
+Entrenar XGBoost con hiperparámetros por defecto — baseline del challenger
+Optimización bayesiana de hiperparámetros con Optuna: 100 trials
+Parámetros a optimizar: n_estimators, max_depth, learning_rate, subsample, colsample_bytree, scale_pos_weight
+Comparar XGBoost vs. Regresión Logística en todas las métricas regulatorias
+Implementar SHAP TreeExplainer sobre el modelo XGBoost
+Generar visualizaciones SHAP: beeswarm plot, waterfall local, dependence plots top-10 features
+Análisis de importancia de features: SHAP mean absolute value vs. XGBoost feature_importance
+Calibrar XGBoost: isotonic regression para obtener probabilidades bien calibradas
+Construir scorecard sobre XGBoost calibrado (mismo esquema 300-850)
+Registrar ambos modelos en MLflow — comparación en experiments dashboard
+Crear Skill Antigravity: xgboost_credit_tuning.skill
+Definition of Done Sprint 5
+XGBoost AUC-ROC >= 0.75 (mejora de al menos 5pp sobre baseline logístico)
+Reporte SHAP completo en reports/shap_report/ con mínimo 8 visualizaciones
+Comparación de modelos documentada en docs/model_comparison.md
+Decisión documentada: ¿qué modelo va a producción como champion?
+SPRINT 6 — LGD, EAD y Expected Loss
+Sprint
+Semanas
+Objetivo
+Datos
+Herramientas
+S-6
+Semana 7
+Modelos de Loss Given Default (LGD) y Exposure at Default (EAD). Cálculo de Expected Loss total.
+Tareas del Sprint 6
+Construir variable LGD a partir de datos de recuperación: (1 - Recovery Rate)
+Recovery Rate = AMT_PAYMENT / AMT_CREDIT para créditos con default
+Modelo LGD Etapa 1: clasificador logístico (¿hay alguna recuperación? yes/no)
+Modelo LGD Etapa 2: regresor lineal sobre casos con recuperación parcial
+Combinar: LGD_final = P(no_recovery) * 1 + P(recovery) * regression_output
+Construir variable EAD a partir de credit_card_balance y créditos revolving
+EAD = Outstanding_Balance + CCF * (Limit - Outstanding_Balance)
+Modelo EAD: regresión lineal para Credit Conversion Factor (CCF)
+Cálculo de Expected Loss: EL = PD * LGD * EAD para cada cliente
+Visualizar distribución de EL por scoreband y por tipo de producto
+Registrar los 3 modelos (PD, LGD, EAD) en MLflow Model Registry
+Crear Skill Antigravity: lgd_ead_modeling.skill
+Definition of Done Sprint 6
+LGD model: R² >= 0.30 en validación
+EAD model: RMSE documentado y comparado con benchmark simple
+Tabla de Expected Loss por scoreband generada y exportada
+Informe de capital regulatorio draft en reports/regulatory_capital.md
+SPRINT 7 — MLOps: API, Docker y Monitoreo
+Sprint
+Semanas
+Objetivo
+Datos
+Herramientas
+S-7
+Semanas 8-10
+Despliegue del modelo como servicio REST. Containerización con Docker. Pipeline DVC automatizado. Monitoreo PSI.
+Tareas del Sprint 7
+Diseñar contrato de API: request/response schemas con Pydantic
+Implementar endpoint POST /predict: recibe features, retorna PD, scoreband, decision
+Implementar endpoint POST /explain: retorna SHAP waterfall para una solicitud
+Implementar endpoint GET /health: status, versión del modelo, fecha de entrenamiento
+Implementar endpoint POST /score-batch: predicción masiva hasta 10,000 registros
+Implementar endpoint GET /portfolio: estadísticas de la cartera en memoria
+Escribir tests de integración con pytest para todos los endpoints
+Crear Dockerfile: imagen Python 3.11-slim con modelo embebido
+Configurar DVC pipeline stages: dvc.yaml con etapas data_prep -> features -> train -> evaluate
+Implementar monitoreo PSI: script que calcula Population Stability Index semanalmente
+Alerta si PSI > 0.10: drift de datos detectado, re-entrenamiento sugerido
+Crear Skill Antigravity: fastapi_ml_service.skill
+Crear Skill Antigravity: docker_ml_deployment.skill
+Definition of Done Sprint 7
+docker build && docker run ejecuta API sin errores
+Todos los endpoints responden con latencia < 500ms para una predicción individual
+Tests de integración: 100% pass rate
+dvc repro ejecuta pipeline completo end-to-end reproduciblemente
+Script PSI genera reporte automático con alertas configurables
+SPRINT 8 — Dashboard, Documentación y Portafolio
+Sprint
+Semanas
+Objetivo
+Datos
+Herramientas
+S-8
+Semanas 11-12
+Dashboard ejecutivo en Power BI. Documentación técnica completa. Publicación en portafolio web Nextstat.
+Tareas del Sprint 8
+Diseñar dashboard Power BI: distribución de scoreband, tasa de default por segmento, Expected Loss total
+Conectar Power BI a los archivos de output del modelo (CSV/Parquet)
+Publicar dashboard como archivo .pbix versionado en el repositorio
+Generar documentación técnica con MkDocs: mkdocs.yml completo
+Secciones: Overview, Data Sources, Methodology, API Reference, Model Cards
+Escribir Model Card: descripción, limitaciones, sesgos, métricas por subgrupo
+Crear CHANGELOG.md con resumen de decisiones por sprint
+Actualizar README.md principal: badges (CI, coverage, MLflow), arquitectura, quickstart
+Preparar caso de estudio para portafolio web Nextstat: resumen ejecutivo, visualizaciones clave
+Crear presentación técnica de 10 slides en formato PDF para demos a instituciones bolivianas
+Revisión final de código: refactoring, eliminar notebooks de exploración, consolidar scripts
+Crear Skill Antigravity: portfolio_case_study.skill
+Definition of Done Sprint 8 (= Definition of Done del Proyecto)
+mkdocs build genera sitio HTML sin warnings
+Dashboard Power BI actualizable desde archivos CSV del repositorio
+README.md con demo GIF del API en funcionamiento
+Repositorio público en GitHub con licencia MIT
+Caso de estudio publicado en portafolio web Nextstat
+3  PLAN DE SKILLS PARA ANTIGRAVITY IDE
+Desarrollo Asistido con IA — Trazabilidad y Reproducibilidad
+3.1  ¿Qué es un Skill de Antigravity?
+Un Skill es un archivo .skill que contiene instrucciones estructuradas para el agente de IA (Antigravity IDE). Define el contexto del dominio, los pasos de ejecución, los patrones de código esperados, los criterios de calidad y las referencias al proyecto. Permiten que el agente ejecute tareas complejas de forma consistente y reproducible, actuando como la memoria procedimental del proyecto.
+3.2  Inventario Completo de Skills del Proyecto
+Skill File
+Propósito
+Sprint
+Prioridad
+setup_ml_project.skill
+Inicialización de entorno: Git + DVC + MLflow + Conda + estructura de directorios
+S-1
+CRÍTICO
+kaggle_data_ingestion.skill
+Descarga automatizada de datasets Kaggle con API, validación de integridad (hash MD5), versionado DVC
+S-1
+CRÍTICO
+eda_financial_data.skill
+Plantilla completa de EDA para datos crediticios: missingness, distribuciones, correlaciones, análisis de imbalance
+S-2
+ALTO
+woe_feature_engineering.skill
+Pipeline completo WoE/IV: Fine Classing, Coarse Classing, selección por IV, serialización de bins
+S-3
+CRÍTICO
+macro_feature_builder.skill
+Construcción de features macroeconómicos: lectura de Excel BCB/ASFI, join por fecha, interpolación de series
+S-3
+ALTO
+logistic_scorecard_builder.skill
+Entrenamiento de Regresión Logística calibrada, construcción de scorecard 300-850, reporte de métricas Basel III
+S-4
+CRÍTICO
+xgboost_credit_tuning.skill
+Entrenamiento XGBoost con Optuna (100 trials), calibración isotónica, exportación de modelo a MLflow
+S-5
+CRÍTICO
+shap_explainability_report.skill
+Generación de reporte SHAP completo: beeswarm, waterfall, dependence plots, exportación a HTML
+S-5
+ALTO
+lgd_ead_modeling.skill
+Modelos two-stage LGD y regresión EAD, cálculo de Expected Loss, tabla resumen por scoreband
+S-6
+ALTO
+fastapi_ml_service.skill
+Scaffold completo de API FastAPI para servir modelos MLflow: endpoints, Pydantic schemas, tests
+S-7
+CRÍTICO
+docker_ml_deployment.skill
+Dockerfile optimizado para modelos Python, docker-compose, variables de entorno, health checks
+S-7
+ALTO
+dvc_pipeline_builder.skill
+Construcción de dvc.yaml con stages, deps y outs; configuración de remote; dvc repro end-to-end
+S-7
+CRÍTICO
+psi_monitoring.skill
+Script de cálculo PSI semanal, detección de drift, generación de alertas, log en MLflow
+S-7
+MEDIO
+mkdocs_technical_docs.skill
+Estructura MkDocs para proyectos ML: Model Card, API Reference, Data Sources, navegación
+S-8
+ALTO
+portfolio_case_study.skill
+Plantilla de caso de estudio para portafolio: resumen ejecutivo, métricas clave, visualizaciones, call-to-action
+S-8
+ALTO
+3.3  Estructura Interna de cada Skill
+Cada archivo .skill sigue la estructura estándar definida por Nextstat:
+Sección del Skill
+Contenido
+---name---
+Identificador único del skill (snake_case)
+---description---
+Descripción de cuándo usar este skill y qué produce
+---context---
+Variables de contexto del proyecto (rutas, parámetros, stack)
+---domain_knowledge---
+Conocimiento específico del dominio (ej. fórmulas Basel III, definiciones ASFI)
+---steps---
+Pasos ordenados de ejecución con código de referencia
+---quality_criteria---
+Métricas mínimas y criterios de aceptación (= DoD del skill)
+---output_artifacts---
+Lista de archivos producidos con rutas relativas al repositorio
+---references---
+Documentación interna, papers, fuentes de datos relacionadas
+4  TRAZABILIDAD Y GESTIÓN DE EXPERIMENTOS
+MLflow + DVC + Git — Reproducibilidad total del proyecto
+4.1  Estrategia de Versionado
+El proyecto implementa tres capas de versionado complementarias que garantizan reproducibilidad total:
+Capa
+Herramienta
+Qué se versiona
+Formato de identificación
+Código
+Git + GitHub
+Scripts Python, notebooks, configuración, skills
+SHA commit + tag semántico vX.Y.Z
+Datos
+DVC + Remote
+CSV, Parquet, modelos serializados, reportes
+Hash MD5 automático por archivo
+Experimentos
+MLflow Tracking
+Hiperparámetros, métricas, artefactos por run
+run_id UUID + experiment_name
+Modelos
+MLflow Registry
+Modelos en staging/production/archived
+Versión numérica + stage label
+4.2  Convención de Nomenclatura de Experimentos en MLflow
+Todos los experimentos siguen la convención: {fase}_{modelo}_{versión} — por ejemplo:
+feat_eng_v1: 
+   Feature engineering baseline — IV report completo
+pd_logistic_v1: 
+   Modelo logístico con WoE features — scorecard inicial
+pd_xgboost_v1: 
+   XGBoost baseline sin tuning — comparación rápida
+pd_xgboost_optuna_v2: 
+   XGBoost con optimización Optuna 100 trials
+lgd_twostage_v1: 
+   Modelo LGD two-stage — clasificador + regresor
+ead_ccf_v1: 
+   Modelo EAD con Credit Conversion Factor
+production_champion_v1: 
+   Modelo elegido para producción — registrado en Model Registry
+4.3  Métricas de Trazabilidad Registradas por Experimento
+Métrica
+Umbral Basel III
+Registrado en
+Frecuencia de evaluación
+AUC-ROC
+>= 0.70
+MLflow metrics
+Cada experimento de entrenamiento
+Gini Coefficient
+>= 0.40
+MLflow metrics
+Cada experimento de entrenamiento
+KS Statistic
+>= 0.30
+MLflow metrics
+Cada experimento de entrenamiento
+Brier Score
+< 0.10
+MLflow metrics
+Cada experimento de entrenamiento
+Information Value (IV)
+> 0.02 por variable
+MLflow artifacts
+Sprint de Feature Engineering
+PSI (Production)
+< 0.10 = estable
+MLflow metrics (semanal)
+Semanal en producción
+Latencia API (p95)
+< 500ms
+FastAPI middleware log
+Continuo en producción
+5  ARQUITECTURA DEL REPOSITORIO
+Estructura de directorios estándar del proyecto
+El repositorio nextstat-credit-scoring-bolivia sigue la estructura Cookiecutter Data Science adaptada:
+Directorio / Archivo
+Contenido y propósito
+data/raw/
+Datos originales descargados — nunca modificar; versionados con DVC
+data/processed/
+Datos limpios y feature-engineered listos para modelado
+data/external/
+BCB Excel, ASFI PDFs, MIX Market CSV — datos bolivianos
+notebooks/
+01_eda.ipynb, 02_features.ipynb, 03_modeling.ipynb — exploración
+src/data/
+make_dataset.py — scripts de descarga, limpieza, splits
+src/features/
+build_features.py — pipeline WoE, macro features, feature store
+src/models/
+train_pd.py, train_lgd.py, train_ead.py, predict.py
+src/api/
+main.py (FastAPI), schemas.py (Pydantic), dependencies.py
+src/monitoring/
+psi_calculator.py, drift_alerts.py
+tests/
+test_api.py, test_features.py, test_models.py
+skills/
+Todos los archivos .skill del proyecto Antigravity
+mlruns/
+Directorio de MLflow tracking (excluido de Git, versionado separado)
+reports/
+iv_report.csv, shap_report/, regulatory_capital.md
+docs/
+MkDocs source — mkdocs.yml + docs/*.md
+config/
+project_config.yaml — rutas, parámetros globales, umbrales
+Dockerfile
+Imagen Docker del servicio API
+dvc.yaml
+Pipeline DVC: stages data_prep -> features -> train -> evaluate
+requirements.txt
+Dependencias Python versionadas
+CHANGELOG.md
+Historial de decisiones por sprint
+README.md
+Documentación principal: badges, quickstart, arquitectura
+6  CRONOGRAMA Y TIMELINE
+12 Semanas | Vista de Gantt simplificada
+Sprint
+Nombre
+S1-2
+S3-4
+S5-6
+S7-8
+S9-10
+S11-12
+Épica
+S-1
+Infraestructura
+████
+E-1
+S-2
+EDA
+████
+E-1
+S-3
+Feature Eng.
+████
+E-1
+S-4
+PD Baseline
+████
+E-1
+S-5
+XGBoost + SHAP
+████
+E-2
+S-6
+LGD / EAD / EL
+████
+E-2
+S-7
+MLOps + API
+████████
+E-3
+S-8
+Dashboard + Docs
+████████
+████████
+E-3
+7  GESTIÓN DE RIESGOS
+Identificación, probabilidad e impacto — Plan de mitigación
+Riesgo
+Prob.
+Impacto
+Plan de Mitigación
+Dataset Home Credit no disponible para descarga
+Baja
+Alto
+Alternativa: Give Me Some Credit (Kaggle) + German Credit (UCI) como dataset secundario
+Memoria RAM insuficiente para procesar bureau_balance.csv (27M filas)
+Media
+Medio
+Procesar en chunks con pandas (chunksize=100000) o usar DuckDB para queries SQL directas
+AUC-ROC no alcanza umbral >= 0.70 con features actuales
+Baja
+Alto
+Feature engineering adicional desde tablas auxiliares; ajuste de umbral de clasificación
+API con latencia > 500ms en producción
+Media
+Medio
+Cachear el modelo en memoria al startup; reducir número de features con SHAP feature selection
+Drift de datos en producción (PSI > 0.10)
+Media
+Alto
+Pipeline de re-entrenamiento automatizado activado por alerta PSI; modelo guardado en MLflow Registry
+Tiempo insuficiente para completar documentación en S-8
+Alta
+Medio
+Documentación incremental desde S-1; usar skills Antigravity para auto-generar templates
+NEXTSTAT  |  Data Science & AI Consultancy  |  Santa Cruz de la Sierra, Bolivia
+Plan de Proyecto v1.0  —  Marzo 2026  —  Documento Confidencial
