@@ -1,0 +1,31 @@
+# MLOps & Tracking
+mlflow>=2.10.0
+dvc>=3.40.0
+dvc-s3>=3.0.0
+
+# Data manipulation & DB
+pandas>=2.2.0
+numpy>=1.26.0
+duckdb>=0.10.0
+polars>=0.20.0
+
+# Scraping
+beautifulsoup4>=4.12.0
+requests>=2.31.0
+lxml>=5.1.0
+
+# API (Walking Skeleton)
+fastapi>=0.109.0
+uvicorn[standard]>=0.27.0
+pydantic>=2.6.0
+
+# ML (For later Sprints, included here for completeness)
+scikit-learn>=1.4.0
+xgboost>=2.0.0
+optuna>=3.5.0
+shap>=0.44.0
+optbinning>=0.18.0
+
+# Jupyter & Docs
+jupyter>=1.0.0
+mkdocs>=1.5.0
